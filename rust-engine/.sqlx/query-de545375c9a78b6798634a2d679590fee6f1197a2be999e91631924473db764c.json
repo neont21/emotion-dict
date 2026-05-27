@@ -1,0 +1,47 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT id, word, definition, taxonomy_path::text as taxonomy_path, va_vector::text as va_vector\n            FROM emotions\n            WHERE taxonomy_path ~ CAST($1::text AS lquery)\n            LIMIT $2\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "word",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "definition",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "taxonomy_path",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "va_vector",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "de545375c9a78b6798634a2d679590fee6f1197a2be999e91631924473db764c"
+}

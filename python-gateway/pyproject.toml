@@ -1,0 +1,13 @@
+[project]
+name = "python-gateway"
+version = "0.1.0"
+description = "다차원 감정 사전 검색을 위한 FastAPI 기반 API 게이트웨이"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.136.3",
+    "grpcio>=1.80.0",
+    "grpcio-tools>=1.80.0",
+    "python-dotenv>=1.2.2",
+    "uvicorn>=0.47.0",
+]

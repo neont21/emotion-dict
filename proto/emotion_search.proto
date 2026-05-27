@@ -1,0 +1,46 @@
+syntax = "proto3";
+package pb.emotion;
+
+// 감정 단어 하나의 정보를 담는 메시지
+message Emotion {
+    string id = 1;                    // UUID
+    string word = 2;                  // 감정 단어 이름
+    string definition = 3;            // 사전적 정의
+    string taxonomy_path = 4;         // ltree 경로
+    repeated float va_vector = 5;    // [Valance, Arousal] 2차원 벡터
+}
+
+// 다차원(VA) 유사도 검색 요청
+message VectorSearchRequest {
+    repeated float target_vector = 1; // VA 쿼리
+    int32 limit = 2;                  // 반환할 최대 결과 수
+}
+
+// 계층 기반 검색 요청
+message TaxonomySearchRequest {
+    string path_query = 1;            // ltree 쿼리
+    int32 limit = 2;                  // 반환할 최대 결과 수
+}
+
+// 검색어 기반 검색 요청
+message TextSearchRequest {
+    string query = 1;                 // 검색어
+    int32 limit = 2;                  // 반환할 최대 결과 수
+}
+
+// 검색 결과 응답
+message SearchResponse {
+    repeated Emotion emotions = 1;    // 해당하는 감정 목록
+}
+
+// gRPC 서비스 정의
+service EmotionSearchService {
+    // VA 벡터 기반 가장 유사한 감정 검색 (K-NN)
+    rpc SearchByVector (VectorSearchRequest) returns (SearchResponse);
+    
+    // Taxonomy 계층 구조 기반 감정 검색
+    rpc SearchByTaxonomy (TaxonomySearchRequest) returns (SearchResponse);
+    
+    // 사전적 정의 및 단어 기반 텍스트 검색
+    rpc SearchByText (TextSearchRequest) returns (SearchResponse);
+}

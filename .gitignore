@@ -1,0 +1,44 @@
+# ==========================================
+# 1. 환경 변수 및 보안 파일
+# ==========================================
+.env
+.env.*
+!.env.example
+data/
+
+# ==========================================
+# 2. Frontend (SvelteKit / Node.js / pnpm)
+# ==========================================
+frontend/node_modules/
+frontend/.svelte-kit/
+frontend/build/
+frontend/dist/
+pnpm-debug.log*
+npm-debug.log*
+
+# ==========================================
+# 3. Backend: Python Gateway (uv / FastAPI)
+# ==========================================
+# 파이썬 캐시 파일 (프로젝트 전체에서 무시)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 가상환경 및 테스트 캐시
+python-gateway/.venv/
+python-gateway/.pytest_cache/
+
+# ==========================================
+# 4. Backend: Rust Engine (Cargo)
+# ==========================================
+rust-engine/target/
+**/*.rs.bk
+
+# ==========================================
+# 5. OS 및 에디터 찌꺼기 (공통)
+# ==========================================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,33 @@
+[package]
+name = "rust-engine"
+version = "0.1.0"
+edition = "2024"
+default-run = "rust-engine"
+
+[dependencies]
+# 비동기 런타임
+tokio = { version = "1.52", features = ["full"] }
+
+# gRPC (Tonic 0.14+)
+tonic = "0.14"
+prost = "0.14"
+tonic-prost = "0.14"
+
+# Database
+sqlx = { version = "0.8", features = ["postgres", "uuid", "runtime-tokio-rustls"] }
+
+# pgvector의 Rust 타입 지원 (DB의 vector 타입을 Rust 구조체로 자동 매핑)
+pgvector = { version = "0.4", features = ["sqlx"] }
+
+# 유틸리티 및 직렬화
+uuid = { version = "1.23", features = ["v7"] }
+serde = { version = "1.0", features = ["derive"] }
+dotenvy = "0.15"
+
+# 구조화된 로깅 (Tracing)
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[build-dependencies]
+# gRPC proto 파일 컴파일러
+tonic-prost-build = "0.14"
